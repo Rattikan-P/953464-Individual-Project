@@ -15,7 +15,6 @@ import '../models/album_model.dart';
 import '../utils/app_theme.dart';
 import '../widgets/album_header.dart';
 import '../widgets/track_tile.dart';
-import '../widgets/search_bar_widget.dart';
 
 class AlbumDetailScreen extends StatefulWidget {
   const AlbumDetailScreen({super.key});
@@ -31,7 +30,6 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
   late TabController _tabController;
 
   bool _isPlaying = true;
-  String _searchQuery = '';
   final AlbumModel _album = mockAlbum;
 
   @override
@@ -45,15 +43,6 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
   void dispose() {
     _tabController.dispose();
     super.dispose();
-  }
-
-  List<TrackModel> get _filteredTracks {
-    if (_searchQuery.isEmpty) return _album.tracks;
-    return _album.tracks
-        .where((t) =>
-            t.title.toLowerCase().contains(_searchQuery.toLowerCase()) ||
-            t.artist.toLowerCase().contains(_searchQuery.toLowerCase()))
-        .toList();
   }
 
   @override
@@ -164,56 +153,40 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
   }
 
   // ════════════════════════════════════════════════════════════════════════
-  // WEB LAYOUT  (≥ 900px) — Side-by-side: left panel + right content
+  // WEB LAYOUT  (≥ 900px)
+  // Layout: Sidebar | AlbumPanel | TrackList+TabBar | RightPanel
   // ════════════════════════════════════════════════════════════════════════
   Widget _buildWebLayout(BuildContext context) {
-    // P'tao Concept: MediaQuery → ดึงขนาดหน้าจอสำหรับ layout
+    // P'tao Concept: MediaQuery
     final screenWidth = MediaQuery.of(context).size.width;
+    final showRightPanel = screenWidth >= 1100;
 
     return Scaffold(
       backgroundColor: SpotifyColors.background,
-      // P'tao Concept: SafeArea → top/side safe zone บน web
       body: SafeArea(
         child: Row(
           children: [
-            // ── Left Sidebar (Web only) ──────────────────────────────
+            // ── 1. Left Sidebar ──────────────────────────────────────
             _buildWebSidebar(),
 
-            // ── Main content area ────────────────────────────────────
+            // ── 2. Main area ─────────────────────────────────────────
             Expanded(
               child: Column(
                 children: [
-                  // Web top bar
                   _buildWebTopBar(context),
-                  // Main scrollable content
+                  // Banner + Right panel อยู่ระดับเดียวกัน
                   Expanded(
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Album info panel
-                        SizedBox(
-                          width: screenWidth > 1100 ? 340 : 280,
-                          child: SingleChildScrollView(
-                            child: AlbumHeader(
-                              title: _album.title,
-                              artist: _album.artist,
-                              year: _album.year,
-                              type: _album.type,
-                              totalTracks: '${_album.totalTracks}',
-                              totalDuration: _album.totalDuration,
-                              onShuffle: () {},
-                              onPlay: () => setState(() => _isPlaying = !_isPlaying),
-                            ),
-                          ),
-                        ),
-                        const VerticalDivider(
-                          width: 1,
-                          color: SpotifyColors.divider,
-                        ),
-                        // Content with TabBar
+                        // ── Left: Banner + TabBar + content ───────────
                         Expanded(
                           child: Column(
                             children: [
+                              // Banner
+                              _buildWebBanner(context),
+                              const Divider(height: 1, color: SpotifyColors.divider),
+                              // TabBar + songs
                               TabBar(
                                 controller: _tabController,
                                 isScrollable: false,
@@ -223,20 +196,31 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
                                   Tab(text: 'Related'),
                                 ],
                               ),
+                              const Divider(height: 1, color: SpotifyColors.divider),
                               Expanded(
                                 child: TabBarView(
                                   controller: _tabController,
                                   children: [
                                     _buildSongsTab(),
                                     _buildAboutTab(),
-                                    // Web: 4-5 columns in grid
-                                    _buildRelatedTab(crossAxisCount: screenWidth > 1100 ? 5 : 4),
+                                    _buildRelatedTab(
+                                        crossAxisCount:
+                                            showRightPanel ? 3 : 4),
                                   ],
                                 ),
                               ),
                             ],
                           ),
                         ),
+                        // ── Right panel (≥ 1100px) — สูงเท่า main area ─
+                        if (showRightPanel) ...[
+                          const VerticalDivider(
+                              width: 1, color: SpotifyColors.divider),
+                          SizedBox(
+                            width: 280,
+                            child: _buildRightPanel(context),
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -245,6 +229,357 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  // ── Right panel: track detail + credits + next in queue ──────────────────
+  Widget _buildRightPanel(BuildContext context) {
+    final track = _album.tracks.firstWhere(
+      (t) => t.isPlaying,
+      orElse: () => _album.tracks.first,
+    );
+
+    return Container(
+      color: SpotifyColors.surface,
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // ── Header bar ───────────────────────────────────────────
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+              child: Row(
+                children: [
+                  const Icon(Icons.queue_music,
+                      color: SpotifyColors.textSecondary, size: 18),
+                  const SizedBox(width: 8),
+                  Text(_album.title,
+                      style: SpotifyText.bodyMedium.copyWith(
+                          color: SpotifyColors.textPrimary,
+                          fontWeight: FontWeight.w600)),
+                  const Spacer(),
+                  const Icon(Icons.more_horiz,
+                      color: SpotifyColors.textSecondary, size: 20),
+                  const SizedBox(width: 8),
+                  const Icon(Icons.open_in_full,
+                      color: SpotifyColors.textSecondary, size: 16),
+                ],
+              ),
+            ),
+            const Divider(height: 1, color: SpotifyColors.divider),
+
+            // ── Album art large ──────────────────────────────────────
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(6),
+                child: Container(
+                  width: double.infinity,
+                  height: 248,
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        Color(0xFF9B59B6),
+                        Color(0xFF2C3E50),
+                        Color(0xFF1a1a2e)
+                      ],
+                    ),
+                  ),
+                  child: const Center(
+                    child: Icon(Icons.music_note,
+                        color: Colors.white38, size: 60),
+                  ),
+                ),
+              ),
+            ),
+
+            // ── Track name + actions ─────────────────────────────────
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(track.title,
+                            style: SpotifyText.titleMedium
+                                .copyWith(fontSize: 18)),
+                        const SizedBox(height: 4),
+                        Text(_album.artist,
+                            style: SpotifyText.bodySmall),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.ios_share_outlined,
+                      color: SpotifyColors.textSecondary, size: 20),
+                  const SizedBox(width: 12),
+                  const Icon(Icons.check_circle,
+                      color: SpotifyColors.primary, size: 22),
+                ],
+              ),
+            ),
+            const Divider(height: 1, color: SpotifyColors.divider),
+
+            // ── About the artist ────────────────────────────────────
+            Stack(
+              children: [
+                Container(
+                  width: double.infinity,
+                  height: 130,
+                  margin: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                    gradient: const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [Color(0xFF4A3060), Color(0xFF1a1a2e)],
+                    ),
+                  ),
+                ),
+                Positioned(
+                  bottom: 24, left: 24,
+                  child: Text('About the artist',
+                      style: SpotifyText.titleMedium
+                          .copyWith(fontWeight: FontWeight.w800)),
+                ),
+              ],
+            ),
+
+            // ── Artist info ──────────────────────────────────────────
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(_album.artist,
+                      style: SpotifyText.titleMedium),
+                  const SizedBox(height: 4),
+                  const Text('82,459,231 monthly listeners',
+                      style: SpotifyText.bodySmall),
+                  const SizedBox(height: 8),
+                  // Follow / Unfollow button
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 6),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: SpotifyColors.textSecondary),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: const Text('Following',
+                        style: TextStyle(
+                            color: SpotifyColors.textPrimary,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600)),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(_album.description,
+                      style: SpotifyText.bodySmall.copyWith(height: 1.6),
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis),
+                ],
+              ),
+            ),
+            const Divider(height: 1, color: SpotifyColors.divider),
+
+            // ── Credits ──────────────────────────────────────────────
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+              child: Row(
+                children: [
+                  Text('Credits',
+                      style: SpotifyText.titleMedium),
+                  const Spacer(),
+                  Text('Show all',
+                      style: SpotifyText.bodySmall.copyWith(
+                          color: SpotifyColors.textPrimary,
+                          fontWeight: FontWeight.w600)),
+                ],
+              ),
+            ),
+            _creditRow(_album.artist, 'Main Artist • Vocals', showFollow: true),
+            _creditRow('Taylor Swift', 'Composer'),
+            _creditRow('Jack Antonoff', 'Producer'),
+            const SizedBox(height: 8),
+            const Divider(height: 1, color: SpotifyColors.divider),
+
+            // ── Next in queue ────────────────────────────────────────
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+              child: Row(
+                children: [
+                  Text('Next in queue',
+                      style: SpotifyText.titleMedium),
+                  const Spacer(),
+                  Text('Open queue',
+                      style: SpotifyText.bodySmall.copyWith(
+                          color: SpotifyColors.textPrimary,
+                          fontWeight: FontWeight.w600)),
+                ],
+              ),
+            ),
+            // Next tracks preview
+            ..._album.tracks
+                .skip(1)
+                .take(3)
+                .map((t) => _queueItem(t))
+                ,
+            const SizedBox(height: 16),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _creditRow(String name, String role,
+      {bool showFollow = false}) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(name,
+                    style: SpotifyText.bodyMedium
+                        .copyWith(color: SpotifyColors.textPrimary,
+                            fontWeight: FontWeight.w600)),
+                Text(role, style: SpotifyText.bodySmall),
+              ],
+            ),
+          ),
+          if (showFollow)
+            Container(
+              padding: const EdgeInsets.symmetric(
+                  horizontal: 14, vertical: 5),
+              decoration: BoxDecoration(
+                border: Border.all(
+                    color: SpotifyColors.textSecondary),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: const Text('Unfollow',
+                  style: TextStyle(
+                      color: SpotifyColors.textPrimary,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600)),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _queueItem(TrackModel track) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+      child: Row(
+        children: [
+          Container(
+            width: 40, height: 40,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(4),
+              color: SpotifyColors.surfaceCard,
+            ),
+            child: const Icon(Icons.music_note,
+                color: Colors.white38, size: 20),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(track.title,
+                    style: SpotifyText.bodyMedium.copyWith(
+                        color: SpotifyColors.textPrimary,
+                        fontSize: 13),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis),
+                Text(_album.artist,
+                    style: SpotifyText.bodySmall),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+
+  // ── Web Banner: album art + info + controls (แบบ Spotify จริง) ───────────
+  Widget _buildWebBanner(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF3B1F6E), Color(0xFF1A0F3A), Color(0xFF121212)],
+          stops: [0.0, 0.5, 1.0],
+        ),
+      ),
+      padding: const EdgeInsets.fromLTRB(24, 20, 24, 20),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          // Album art thumbnail
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: Container(
+              width: 120, height: 120,
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xFF9B59B6), Color(0xFF2C3E50), Color(0xFF1a1a2e)],
+                ),
+              ),
+              child: const Icon(Icons.music_note, color: Colors.white38, size: 48),
+            ),
+          ),
+          const SizedBox(width: 20),
+          // Album info
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Text(_album.type.toUpperCase(),
+                    style: SpotifyText.bodySmall.copyWith(
+                        fontWeight: FontWeight.w600, letterSpacing: 0.5)),
+                const SizedBox(height: 4),
+                Text(_album.title,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 32,
+                      fontWeight: FontWeight.w800,
+                    )),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Container(
+                      width: 20, height: 20,
+                      decoration: const BoxDecoration(
+                        color: Color(0xFF7C4DFF),
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(_album.artist,
+                        style: SpotifyText.bodyMedium.copyWith(
+                            color: Colors.white, fontWeight: FontWeight.w700)),
+                    const SizedBox(width: 6),
+                    Text(
+                      '• ${_album.year} • ${_album.totalTracks} songs, ${_album.totalDuration}',
+                      style: SpotifyText.bodySmall,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -399,28 +734,18 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
 
   // ── Tab 1: Songs List ─────────────────────────────────────────────────────
   Widget _buildSongsTab() {
-    return Column(
-      children: [
-        // P'tao Concept: TextField ใช้ค้นหาเพลง
-        SearchBarWidget(
-          onSearch: (q) => setState(() => _searchQuery = q),
-        ),
-        Expanded(
-          // P'tao Concept: ListView.builder → render เฉพาะ item ที่มองเห็น (lazy)
-          child: ListView.builder(
-            padding: const EdgeInsets.only(bottom: 16),
-            itemCount: _filteredTracks.length,
-            itemBuilder: (context, index) {
-              final track = _filteredTracks[index];
-              return TrackTile(
-                track: track,
-                onTap: () => setState(() {}),
-                onMore: () => _showTrackOptions(context, track),
-              );
-            },
-          ),
-        ),
-      ],
+    // P'tao Concept: ListView.builder → render เฉพาะ item ที่มองเห็น (lazy)
+    return ListView.builder(
+      padding: const EdgeInsets.only(bottom: 16),
+      itemCount: _album.tracks.length,
+      itemBuilder: (context, index) {
+        final track = _album.tracks[index];
+        return TrackTile(
+          track: track,
+          onTap: () => setState(() {}),
+          onMore: () => _showTrackOptions(context, track),
+        );
+      },
     );
   }
 

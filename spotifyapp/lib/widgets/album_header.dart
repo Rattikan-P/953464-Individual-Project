@@ -13,6 +13,8 @@ class AlbumHeader extends StatelessWidget {
   final String totalDuration;
   final VoidCallback onShuffle;
   final VoidCallback onPlay;
+  // showSearchBar: true = mobile/tablet, false = web
+  final bool showSearchBar;
 
   const AlbumHeader({
     super.key,
@@ -24,6 +26,7 @@ class AlbumHeader extends StatelessWidget {
     required this.totalDuration,
     required this.onShuffle,
     required this.onPlay,
+    this.showSearchBar = true,
   });
 
   @override
@@ -70,11 +73,13 @@ class AlbumHeader extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
           child: _buildAppBar(context),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
-          child: _buildSearchSortRow(),
-        ),
-        const SizedBox(height: 24),
+        // Search + Sort bar — mobile/tablet เท่านั้น, web ไม่มี
+        if (showSearchBar)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: _buildSearchSortRow(),
+          ),
+        const SizedBox(height: 16),
         Center(child: _buildAlbumArt(imageSize)),
         const SizedBox(height: 20),
         Padding(
@@ -126,7 +131,9 @@ class AlbumHeader extends StatelessWidget {
     );
   }
 
-  // ── Search + Sort row ──────────────────────────────────────────────────────
+
+
+  // ── Search + Sort row (mobile/tablet only) ────────────────────────────────
   Widget _buildSearchSortRow() {
     return Row(
       children: [
