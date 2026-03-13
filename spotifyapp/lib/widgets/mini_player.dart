@@ -216,7 +216,7 @@ class MiniPlayer extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 12),
-            // Song info — Expanded ป้องกัน right overflow
+            // Song info + Progress bar — Expanded ป้องกัน right overflow
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -238,6 +238,43 @@ class MiniPlayer extends StatelessWidget {
                     style: SpotifyText.bodySmall,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 4),
+                  // Progress bar with timestamps
+                  Row(
+                    children: [
+                      const Text('1:24',
+                          style: TextStyle(
+                            color: SpotifyColors.textSecondary,
+                            fontSize: 10,
+                          )),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Container(
+                          height: 2,
+                          decoration: BoxDecoration(
+                            color: SpotifyColors.textSecondary.withOpacity(0.3),
+                            borderRadius: BorderRadius.circular(1),
+                          ),
+                          child: FractionallySizedBox(
+                            widthFactor: 0.45,
+                            alignment: Alignment.centerLeft,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: SpotifyColors.textPrimary,
+                                borderRadius: BorderRadius.circular(1),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      const Text('2:58',
+                          style: TextStyle(
+                            color: SpotifyColors.textSecondary,
+                            fontSize: 10,
+                          )),
+                    ],
                   ),
                 ],
               ),

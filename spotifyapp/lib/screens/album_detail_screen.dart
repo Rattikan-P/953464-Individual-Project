@@ -186,11 +186,15 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
                   const Icon(Icons.queue_music,
                       color: SpotifyColors.textSecondary, size: 18),
                   const SizedBox(width: 8),
-                  Text(_album.title,
-                      style: SpotifyText.bodyMedium.copyWith(
-                          color: SpotifyColors.textPrimary,
-                          fontWeight: FontWeight.w600)),
-                  const Spacer(),
+                  Expanded(
+                    child: Text(_album.title,
+                        style: SpotifyText.bodyMedium.copyWith(
+                            color: SpotifyColors.textPrimary,
+                            fontWeight: FontWeight.w600),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis),
+                  ),
+                  const SizedBox(width: 8),
                   const Icon(Icons.more_horiz,
                       color: SpotifyColors.textSecondary, size: 20),
                   const SizedBox(width: 8),
@@ -281,9 +285,11 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
                   const SizedBox(height: 4),
                   Row(
                     children: [
-                      const Text('9,744,545 monthly listeners',
-                          style: SpotifyText.bodySmall),
-                      const SizedBox(width: 12),
+                      Expanded(
+                        child: const Text('9,744,545 monthly listeners',
+                            style: SpotifyText.bodySmall),
+                      ),
+                      const SizedBox(width: 8),
                       // Follow / Unfollow button
                       Container(
                         padding: const EdgeInsets.symmetric(
@@ -624,7 +630,15 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
             padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
             child: Row(
               children: [
-                const Icon(Icons.music_note, color: SpotifyColors.primary, size: 28),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: Image.asset(
+                    'assets/images/spotify logo.png',
+                    width: 32,
+                    height: 32,
+                    fit: BoxFit.cover,
+                  ),
+                ),
                 const SizedBox(width: 8),
                 Text('Spotify',
                     style: SpotifyText.titleLarge.copyWith(fontSize: 20)),
