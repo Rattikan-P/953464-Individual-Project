@@ -43,6 +43,30 @@ class AppShell extends StatefulWidget {
 class _AppShellState extends State<AppShell> {
   int _navIndex = 0;
   bool _isPlaying = true;
+  bool _isMuted = false;
+  int _currentTrackIndex = 0;
+
+  // P'tao Concept: Keyboard - Track navigation callbacks
+  void _nextTrack() {
+    setState(() {
+      _currentTrackIndex++;
+    });
+    debugPrint('Next track: $_currentTrackIndex');
+  }
+
+  void _previousTrack() {
+    setState(() {
+      if (_currentTrackIndex > 0) _currentTrackIndex--;
+    });
+    debugPrint('Previous track: $_currentTrackIndex');
+  }
+
+  void _toggleMute() {
+    setState(() {
+      _isMuted = !_isMuted;
+    });
+    debugPrint('Mute: $_isMuted');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -61,8 +85,12 @@ class _AppShellState extends State<AppShell> {
                 title: 'Supernova',
                 artist: 'aespa',
                 isPlaying: _isPlaying,
+                isMuted: _isMuted,
                 onPlayPause: () =>
                     setState(() => _isPlaying = !_isPlaying),
+                onNext: _nextTrack,
+                onPrevious: _previousTrack,
+                onMute: _toggleMute,
                 imageUrl: 'https://i.scdn.co/image/ab67616d0000b273b00c1ee2a5fc8dacebc4b446',
               ),
             ),
@@ -87,8 +115,12 @@ class _AppShellState extends State<AppShell> {
                   title: 'Supernova',
                   artist: 'aespa',
                   isPlaying: _isPlaying,
+                  isMuted: _isMuted,
                   onPlayPause: () =>
                       setState(() => _isPlaying = !_isPlaying),
+                  onNext: _nextTrack,
+                  onPrevious: _previousTrack,
+                  onMute: _toggleMute,
                   imageUrl: 'https://i.scdn.co/image/ab67616d0000b273b00c1ee2a5fc8dacebc4b446',
                 ),
                 SpotifyBottomNav(

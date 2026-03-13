@@ -1,12 +1,12 @@
 // widgets/track_tile.dart
-// P'tao Concept: Custom Widget, GestureDetector
+// P'tao Concept: Custom Widget, GestureDetector, MouseRegion, Hover
 
 import 'package:flutter/material.dart';
 import '../models/album_model.dart';
 import 'network_image_widget.dart';
 import '../utils/app_theme.dart';
 
-class TrackTile extends StatelessWidget {
+class TrackTile extends StatefulWidget {
   final TrackModel track;
   final VoidCallback onTap;
   final VoidCallback onMore;
@@ -19,25 +19,39 @@ class TrackTile extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    final isPlaying = track.isPlaying;
+  State<TrackTile> createState() => _TrackTileState();
+}
 
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        color: isPlaying
-            ? SpotifyColors.primary.withOpacity(0.07)
-            : Colors.transparent,
-        child: Row(
+class _TrackTileState extends State<TrackTile> {
+  bool _isHovering = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final isPlaying = widget.track.isPlaying;
+
+    return MouseRegion(
+      onEnter: (_) => setState(() => _isHovering = true),
+      onExit: (_) => setState(() => _isHovering = false),
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          // P'tao Concept: Hover - change background color on hover
+          color: isPlaying
+              ? SpotifyColors.primary.withOpacity(0.07)
+              : _isHovering
+                  ? Colors.white.withOpacity(0.08)
+                  : Colors.transparent,
+          child: Row(
           children: [
             // ── Thumbnail image (รูปจริง) ──────────────────────────────
             NetImage(
-              url: track.imageUrl,
+              url: widget.track.imageUrl,
               width: 48,
               height: 48,
               borderRadius: BorderRadius.circular(4),
-              fallbackColors: _gradientColors(track.number),
+              fallbackColors: _gradientColors(widget.track.number),
             ),
             const SizedBox(width: 12),
 
@@ -55,7 +69,7 @@ class TrackTile extends StatelessWidget {
                       ],
                       Flexible(
                         child: Text(
-                          track.title,
+                          widget.track.title,
                           style: TextStyle(
                             color: isPlaying
                                 ? SpotifyColors.primary
@@ -67,7 +81,7 @@ class TrackTile extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      if (track.isExplicit) ...[
+                      if (widget.track.isExplicit) ...[
                         const SizedBox(width: 6),
                         _buildExplicitBadge(),
                       ],
@@ -75,7 +89,7 @@ class TrackTile extends StatelessWidget {
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    track.artist,
+                    widget.track.artist,
                     style: SpotifyText.bodySmall,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -85,10 +99,10 @@ class TrackTile extends StatelessWidget {
             ),
 
             // ── Duration + more ─────────────────────────────────────────
-            Text(track.duration, style: SpotifyText.bodySmall),
+            Text(widget.track.duration, style: SpotifyText.bodySmall),
             const SizedBox(width: 8),
             GestureDetector(
-              onTap: onMore,
+              onTap: widget.onMore,
               child: const Icon(
                 Icons.more_vert,
                 color: SpotifyColors.textMuted,
@@ -98,6 +112,7 @@ class TrackTile extends StatelessWidget {
           ],
         ),
       ),
+    ),
     );
   }
 

@@ -1,12 +1,132 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../utils/app_theme.dart';
 import 'network_image_widget.dart';
+
+/// P'tao Concept: Keyboard handling
+/// Handles keyboard shortcuts for music control:
+/// - Space: Play/Pause
+/// - Arrow Right: Next track
+/// - Arrow Left: Previous track
+/// - M: Mute/Unmute
+///
+/// P'tao Concept: Hover effects
+/// Changes icon color/opacity when mouse hovers over controls
+///
+/// Uses KeyboardListener (modern replacement for RawKeyboardListener)
+/// to listen for physical keyboard events.
+
+// Helper widget for hoverable icons
+class _HoverableIcon extends StatefulWidget {
+  final IconData icon;
+  final double size;
+  final Color color;
+  final VoidCallback? onTap;
+  final bool isActive;
+
+  const _HoverableIcon({
+    required this.icon,
+    required this.size,
+    required this.color,
+    this.onTap,
+    this.isActive = false,
+  });
+
+  @override
+  State<_HoverableIcon> createState() => _HoverableIconState();
+}
+
+class _HoverableIconState extends State<_HoverableIcon> {
+  bool _isHovering = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      onEnter: (_) => setState(() => _isHovering = true),
+      onExit: (_) => setState(() => _isHovering = false),
+      cursor: widget.onTap != null ? SystemMouseCursors.click : MouseCursor.defer,
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: Icon(
+          widget.icon,
+          color: _isHovering
+              ? widget.color.withValues(alpha: 1.0)
+              : widget.color.withValues(alpha: widget.isActive ? 1.0 : 0.7),
+          size: widget.size,
+        ),
+      ),
+    );
+  }
+}
+
+// Helper widget for hoverable play/pause button
+class _HoverablePlayButton extends StatefulWidget {
+  final bool isPlaying;
+  final VoidCallback onTap;
+
+  const _HoverablePlayButton({
+    required this.isPlaying,
+    required this.onTap,
+  });
+
+  @override
+  State<_HoverablePlayButton> createState() => _HoverablePlayButtonState();
+}
+
+class _HoverablePlayButtonState extends State<_HoverablePlayButton> {
+  bool _isHovering = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      onEnter: (_) => setState(() => _isHovering = true),
+      onExit: (_) => setState(() => _isHovering = false),
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 150),
+          curve: Curves.easeOut,
+          width: 36,
+          height: 36,
+          decoration: BoxDecoration(
+            color: SpotifyColors.textPrimary,
+            shape: BoxShape.circle,
+            boxShadow: _isHovering
+                ? [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.3),
+                      blurRadius: 8,
+                      offset: const Offset(0, 2),
+                    ),
+                  ]
+                : [],
+          ),
+          child: AnimatedScale(
+            scale: _isHovering ? 1.08 : 1.0,
+            duration: const Duration(milliseconds: 150),
+            curve: Curves.easeOut,
+            child: Icon(
+              widget.isPlaying ? Icons.pause : Icons.play_arrow,
+              color: Colors.black,
+              size: 20,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 class MiniPlayer extends StatelessWidget {
   final String title;
   final String artist;
   final bool isPlaying;
   final VoidCallback onPlayPause;
+  final VoidCallback? onNext;
+  final VoidCallback? onPrevious;
+  final VoidCallback? onMute;
+  final bool isMuted;
   final String imageUrl;
 
   const MiniPlayer({
@@ -15,12 +135,40 @@ class MiniPlayer extends StatelessWidget {
     required this.artist,
     required this.isPlaying,
     required this.onPlayPause,
+    this.onNext,
+    this.onPrevious,
+    this.onMute,
+    this.isMuted = false,
     this.imageUrl = '',
   });
 
   @override
   Widget build(BuildContext context) {
-    final isWeb = MediaQuery.of(context).size.width >= 900;
+    // P'tao Concept: Keyboard - KeyboardListener for shortcuts
+    return KeyboardListener(
+      focusNode: FocusNode()..requestFocus(),
+      onKeyEvent: (KeyEvent event) {
+        // Only trigger on key down
+        if (event is KeyDownEvent) {
+          switch (event.logicalKey) {
+            case LogicalKeyboardKey.space:
+              onPlayPause();
+              break;
+            case LogicalKeyboardKey.arrowRight:
+              onNext?.call();
+              break;
+            case LogicalKeyboardKey.arrowLeft:
+              onPrevious?.call();
+              break;
+            case LogicalKeyboardKey.keyM:
+              onMute?.call();
+              break;
+          }
+        }
+      },
+      child: Builder(
+        builder: (context) {
+          final isWeb = MediaQuery.of(context).size.width >= 900;
 
     if (isWeb) {
       // Web layout - centered controls
@@ -89,34 +237,36 @@ class MiniPlayer extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(Icons.shuffle,
-                            color: SpotifyColors.textSecondary, size: 20),
+                        const _HoverableIcon(
+                          icon: Icons.shuffle,
+                          color: SpotifyColors.textSecondary,
+                          size: 20,
+                        ),
                         const SizedBox(width: 20),
-                        const Icon(Icons.skip_previous,
-                            color: SpotifyColors.textPrimary, size: 24),
-                        const SizedBox(width: 12),
-                        GestureDetector(
-                          onTap: onPlayPause,
-                          child: Container(
-                            width: 36,
-                            height: 36,
-                            decoration: const BoxDecoration(
-                              color: SpotifyColors.textPrimary,
-                              shape: BoxShape.circle,
-                            ),
-                            child: Icon(
-                              isPlaying ? Icons.pause : Icons.play_arrow,
-                              color: Colors.black,
-                              size: 20,
-                            ),
-                          ),
+                        _HoverableIcon(
+                          icon: Icons.skip_previous,
+                          color: SpotifyColors.textPrimary,
+                          size: 24,
+                          onTap: onPrevious,
                         ),
                         const SizedBox(width: 12),
-                        const Icon(Icons.skip_next,
-                            color: SpotifyColors.textPrimary, size: 24),
+                        _HoverablePlayButton(
+                          isPlaying: isPlaying,
+                          onTap: onPlayPause,
+                        ),
+                        const SizedBox(width: 12),
+                        _HoverableIcon(
+                          icon: Icons.skip_next,
+                          color: SpotifyColors.textPrimary,
+                          size: 24,
+                          onTap: onNext,
+                        ),
                         const SizedBox(width: 20),
-                        const Icon(Icons.repeat,
-                            color: SpotifyColors.textSecondary, size: 20),
+                        const _HoverableIcon(
+                          icon: Icons.repeat,
+                          color: SpotifyColors.textSecondary,
+                          size: 20,
+                        ),
                       ],
                     ),
                     const SizedBox(height: 4),
@@ -163,8 +313,12 @@ class MiniPlayer extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    const Icon(Icons.volume_up,
-                        color: SpotifyColors.textSecondary, size: 20),
+                    _HoverableIcon(
+                      icon: isMuted ? Icons.volume_off : Icons.volume_up,
+                      color: SpotifyColors.textSecondary,
+                      size: 20,
+                      onTap: onMute,
+                    ),
                     const SizedBox(width: 12),
                     Container(
                       width: 100,
@@ -284,23 +438,15 @@ class MiniPlayer extends StatelessWidget {
                 color: SpotifyColors.textSecondary, size: 22),
             const SizedBox(width: 16),
             // Play/Pause
-            GestureDetector(
+            _HoverablePlayButton(
+              isPlaying: isPlaying,
               onTap: onPlayPause,
-              child: Container(
-                width: 36, height: 36,
-                decoration: const BoxDecoration(
-                  color: SpotifyColors.textPrimary,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  isPlaying ? Icons.pause : Icons.play_arrow,
-                  color: Colors.black,
-                  size: 20,
-                ),
-              ),
             ),
           ],
         ),
+      ),
+    );
+        },
       ),
     );
   }

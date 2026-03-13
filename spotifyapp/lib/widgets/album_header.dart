@@ -294,16 +294,11 @@ class AlbumHeader extends StatelessWidget {
         GestureDetector(
           onTap: onPlay,
           child: Container(
-            width: 52, height: 52,
-            decoration: BoxDecoration(
+            width: 52,
+            height: 52,
+            decoration: const BoxDecoration(
               color: SpotifyColors.primary,
               shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                    color: SpotifyColors.primary.withOpacity(0.4),
-                    blurRadius: 12,
-                    offset: const Offset(0, 4)),
-              ],
             ),
             child: const Icon(Icons.pause, color: Colors.black, size: 28),
           ),
