@@ -24,6 +24,18 @@ class TrackModel {
   });
 }
 
+class RelatedAlbumModel {
+  final String title;
+  final String year;
+  final String imageUrl;
+
+  const RelatedAlbumModel({
+    required this.title,
+    required this.year,
+    required this.imageUrl,
+  });
+}
+
 class AlbumModel {
   final String title;
   final String artist;
@@ -33,7 +45,7 @@ class AlbumModel {
   final String totalDuration;
   final String description;
   final List<TrackModel> tracks;
-  final List<String> relatedArtists;
+  final List<RelatedAlbumModel> relatedAlbums;
   final String coverUrl;
   final String artistUrl;
   final List<Color> gradientColors; // สีจาก album cover
@@ -47,7 +59,7 @@ class AlbumModel {
     required this.totalDuration,
     required this.description,
     required this.tracks,
-    required this.relatedArtists,
+    required this.relatedAlbums,
     this.coverUrl = '',
     this.artistUrl = '',
     this.gradientColors = const [Color(0xFF4A7A5A), Color(0xFF1E3A2A)],
@@ -73,12 +85,37 @@ const mockAlbum = AlbumModel(
       'The group debuted in November 2020 with a single "Black Mamba". The song entered the Billboard Global Chart(excluding U.S) at No.100 wothin just 3 days marking the highest ranking of any K-pop artists debut song. It charted across music charts in 95 countries, proving their explosiv popularuty immediately upon debut. \n\n'
       'aespa set monumental records with Black Mamba surpassing 21 million views in the first 24 hours of its release, and became the fastest debut MV to surpass 100 million views in the history of K-pop, setting another new record. In May, aespa released a single "Next Level", which received enthusiastic response immediately upon release. The MV surpassed 50 million views in just 3 days, breaking self-record. It debuted at No. 1 on Korean and international music charts in addition to reaching No. 3 on Billboards World Digital Song Sales chart, scoring another worldwide hit.'
       'Following their hit albums "Girls" and "MY WORLD", asepa released an English single "Better Things".',
-  relatedArtists: [
-    'Olivia Rodrigo',
-    'Billie Eilish',
-    'Lana Del Rey',
-    'Gracie Abrams',
-    'Sabrina Carpenter',
+  relatedAlbums: [
+    RelatedAlbumModel(
+      title: 'Rich Man - The 6th Mini Album',
+      year: '2025',
+      imageUrl: 'https://i.scdn.co/image/ab67616d0000b273f26e3693011a75c41a1d9697',
+    ),
+    RelatedAlbumModel(
+      title: 'Whiplash - The 5th Mini Album',
+      year: '2024',
+      imageUrl: 'https://i.scdn.co/image/ab67616d0000b2736eb604294f8f58c9078f58b1',
+    ),
+    RelatedAlbumModel(
+      title: 'Drama - The 4th Mini Album',
+      year: '2023',
+      imageUrl: 'https://i.scdn.co/image/ab67616d0000b273593abd65e61c72196b887d71',
+    ),
+    RelatedAlbumModel(
+      title: 'MY WORLD - The 3rd Mini Album',
+      year: '2023',
+      imageUrl: 'https://i.scdn.co/image/ab67616d0000b273cbc3556fdf9cf0203d86657a',
+    ),
+    RelatedAlbumModel(
+      title: 'SYNK : aeXIS LINE - 2025 Special Digital Single',
+      year: '2025',
+      imageUrl: 'https://i.scdn.co/image/ab67616d0000b273d31600d1d87b8c8e72f10226',
+    ),
+    RelatedAlbumModel(
+      title: 'Savage - The 1st Mini Album',
+      year: '2021',
+      imageUrl: 'https://i.scdn.co/image/ab67616d0000b273d8cc2281fcd4519ca020926b',
+    ),
   ],
   tracks: [
     TrackModel(

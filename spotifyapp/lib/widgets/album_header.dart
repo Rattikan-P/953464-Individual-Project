@@ -15,6 +15,7 @@ class AlbumHeader extends StatelessWidget {
   final String totalDuration;
   final VoidCallback onShuffle;
   final VoidCallback onPlay;
+  final VoidCallback onArtistTap;
   // showSearchBar: true = mobile/tablet, false = web
   final bool showSearchBar;
   final List<Color> gradientColors;
@@ -30,6 +31,7 @@ class AlbumHeader extends StatelessWidget {
     required this.totalDuration,
     required this.onShuffle,
     required this.onPlay,
+    required this.onArtistTap,
     this.showSearchBar = true,
     this.gradientColors = const [Color(0xFF4A7A5A), Color(0xFF1E3A2A), Color(0xFF121212)],
     required this.coverUrl,
@@ -106,6 +108,12 @@ class AlbumHeader extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildAppBar(context),
+          // Search bar at top position (tablet only)
+          if (showSearchBar)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(0, 16, 0, 0),
+              child: _buildSearchSortRow(),
+            ),
           const SizedBox(height: 32),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,

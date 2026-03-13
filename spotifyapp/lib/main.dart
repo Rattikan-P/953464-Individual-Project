@@ -51,7 +51,23 @@ class _AppShellState extends State<AppShell> {
       builder: (context, constraints) {
         final isWeb = constraints.maxWidth >= 900;
 
-        if (isWeb) return const AlbumDetailScreen();
+        if (isWeb) {
+          return Scaffold(
+            backgroundColor: SpotifyColors.background,
+            body: const AlbumDetailScreen(),
+            bottomNavigationBar: SizedBox(
+              height: 64,
+              child: MiniPlayer(
+                title: 'Supernova',
+                artist: 'aespa',
+                isPlaying: _isPlaying,
+                onPlayPause: () =>
+                    setState(() => _isPlaying = !_isPlaying),
+                imageUrl: 'https://i.scdn.co/image/ab67616d0000b273b00c1ee2a5fc8dacebc4b446',
+              ),
+            ),
+          );
+        }
 
         // P'tao Concept: MediaQuery → ดึง bottom padding (home indicator)
         final bottomPadding = MediaQuery.of(context).padding.bottom;
@@ -68,11 +84,12 @@ class _AppShellState extends State<AppShell> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 MiniPlayer(
-                  title: 'Lavender Haze',
-                  artist: 'Taylor Swift',
+                  title: 'Supernova',
+                  artist: 'aespa',
                   isPlaying: _isPlaying,
                   onPlayPause: () =>
                       setState(() => _isPlaying = !_isPlaying),
+                  imageUrl: 'https://i.scdn.co/image/ab67616d0000b273b00c1ee2a5fc8dacebc4b446',
                 ),
                 SpotifyBottomNav(
                   currentIndex: _navIndex,
