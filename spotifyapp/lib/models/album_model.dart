@@ -1,4 +1,5 @@
 // models/album_model.dart
+import 'package:flutter/material.dart';
 // Data model สำหรับ Album และ Track
 
 class TrackModel {
@@ -8,7 +9,8 @@ class TrackModel {
   final String duration;
   final bool isPlaying;
   final bool isExplicit;
-  final int plays; // in millions
+  final int plays;
+  final String imageUrl; // thumbnail URL
 
   const TrackModel({
     required this.number,
@@ -18,6 +20,7 @@ class TrackModel {
     this.isPlaying = false,
     this.isExplicit = false,
     required this.plays,
+    this.imageUrl = '',
   });
 }
 
@@ -25,12 +28,15 @@ class AlbumModel {
   final String title;
   final String artist;
   final String year;
-  final String type; // Album / Single / EP
+  final String type;
   final int totalTracks;
   final String totalDuration;
   final String description;
   final List<TrackModel> tracks;
   final List<String> relatedArtists;
+  final String coverUrl;
+  final String artistUrl;
+  final List<Color> gradientColors; // สีจาก album cover
 
   const AlbumModel({
     required this.title,
@@ -42,23 +48,31 @@ class AlbumModel {
     required this.description,
     required this.tracks,
     required this.relatedArtists,
+    this.coverUrl = '',
+    this.artistUrl = '',
+    this.gradientColors = const [Color(0xFF4A7A5A), Color(0xFF1E3A2A)],
   });
 }
 
 // ── Mock Data ──────────────────────────────────────────────────────────────
 
 const mockAlbum = AlbumModel(
-  title: 'Midnight',
-  artist: 'Taylor Swift',
-  year: '2022',
+  title: 'Armageddon - The 1st Album',
+  artist: 'aespa',
+  year: '2024',
   type: 'Album',
-  totalTracks: 13,
-  totalDuration: '44 min 9 sec',
+  totalTracks: 10,
+  totalDuration: '30 min 57 sec',
+  coverUrl: 'https://i.scdn.co/image/ab67616d0000b273c60843bafc67821cff6df260',
+  artistUrl: 'https://pbs.twimg.com/media/GzkPaKDbkAMwARu.jpg',
+  gradientColors: [Color.fromARGB(102, 17, 114, 51), Color(0x99169C46), Color(0xDD121212)],
   description:
-      'Midnights is the tenth studio album by American singer-songwriter Taylor Swift. '
-      'Released on October 21, 2022, through Republic Records, it explores themes of '
-      'insomnia, self-reflection, and late-night thoughts. The album debuted at number one '
-      'on the Billboard 200, breaking multiple streaming records.',
+      'aespa, a combination of "ae", which stands for "Avatar and Experience" and "aspect" '
+      'meaning "two-sidedness", symbolizes "meeting of another self and experiencing a new world" and consists '
+      'of four real members KARINA, WINTERm GISELLE, and NINGNING along with avatar members of each \n\n'
+      'The group debuted in November 2020 with a single "Black Mamba". The song entered the Billboard Global Chart(excluding U.S) at No.100 wothin just 3 days marking the highest ranking of any K-pop artists debut song. It charted across music charts in 95 countries, proving their explosiv popularuty immediately upon debut. \n\n'
+      'aespa set monumental records with Black Mamba surpassing 21 million views in the first 24 hours of its release, and became the fastest debut MV to surpass 100 million views in the history of K-pop, setting another new record. In May, aespa released a single "Next Level", which received enthusiastic response immediately upon release. The MV surpassed 50 million views in just 3 days, breaking self-record. It debuted at No. 1 on Korean and international music charts in addition to reaching No. 3 on Billboards World Digital Song Sales chart, scoring another worldwide hit.'
+      'Following their hit albums "Girls" and "MY WORLD", asepa released an English single "Better Things".',
   relatedArtists: [
     'Olivia Rodrigo',
     'Billie Eilish',
@@ -69,99 +83,84 @@ const mockAlbum = AlbumModel(
   tracks: [
     TrackModel(
       number: 1,
-      title: 'Lavender Haze',
-      artist: 'Taylor Swift',
-      duration: '3:22',
+      title: 'Supernova',
+      imageUrl: 'https://i.scdn.co/image/ab67616d0000b273b00c1ee2a5fc8dacebc4b446',
+      artist: 'aespa',
+      duration: '2:58',
       isPlaying: true,
       plays: 1200,
     ),
     TrackModel(
       number: 2,
-      title: 'Maroon',
-      artist: 'Taylor Swift',
-      duration: '3:38',
+      title: 'Armageddon',
+      artist: 'aespa',
+      duration: '3:16',
       plays: 850,
+      imageUrl: 'https://i.scdn.co/image/ab67616d0000b273c60843bafc67821cff6df260',
     ),
     TrackModel(
       number: 3,
-      title: 'Anti-Hero',
-      artist: 'Taylor Swift',
-      duration: '3:20',
-      isExplicit: true,
+      title: 'Set The Tone',
+      artist: 'aespa',
+      duration: '3:22',
       plays: 2400,
+      imageUrl: 'https://i.ytimg.com/vi/8_4Debx0YlQ/maxresdefault.jpg',
     ),
     TrackModel(
       number: 4,
-      title: 'Snow on the Beach',
-      artist: 'Taylor Swift ft. Lana Del Rey',
-      duration: '4:16',
+      title: 'Mine',
+      artist: 'aespa',
+      duration: '3:13',
       plays: 760,
+      imageUrl: 'https://i.ytimg.com/vi/SguQN1R1Ojs/maxresdefault.jpg',
     ),
     TrackModel(
       number: 5,
-      title: 'Midnight Rain',
-      artist: 'Taylor Swift',
-      duration: '2:54',
+      title: 'Licorice',
+      artist: 'aespa',
+      duration: '2:38',
       plays: 630,
+      imageUrl: 'https://i.ytimg.com/vi/Xf4RqFYUpAU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBbiGum5FRE5aQceId0LYjJsyu7tg',
     ),
     TrackModel(
       number: 6,
-      title: 'Question...?',
-      artist: 'Taylor Swift',
-      duration: '3:44',
-      isExplicit: true,
+      title: 'BAHAMA',
+      artist: 'aespa',
+      duration: '3:10',
       plays: 540,
+      imageUrl: 'https://i.ytimg.com/vi/44NE7bVKAYc/maxresdefault.jpg',
     ),
     TrackModel(
       number: 7,
-      title: 'Vigilante Shit',
-      artist: 'Taylor Swift',
-      duration: '2:44',
-      isExplicit: true,
+      title: 'Long Chat (#♥)',
+      artist: 'aespa',
+      duration: '3:15',
       plays: 720,
+      imageUrl: 'https://i.ytimg.com/vi/YX8lbHrDll0/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBHY3HhyjIgLyu4Hx39dorNOko5TQ',
     ),
     TrackModel(
       number: 8,
-      title: 'Bejeweled',
-      artist: 'Taylor Swift',
+      title: 'Prologue',
+      artist: 'aespa',
       duration: '3:14',
       plays: 980,
+      imageUrl: 'https://i.ytimg.com/vi/P8Zd56wknlk/sddefault.jpg',
     ),
     TrackModel(
       number: 9,
-      title: 'Labyrinth',
-      artist: 'Taylor Swift',
-      duration: '4:09',
+      title: 'Live My Life',
+      artist: 'aespa',
+      duration: '2:39',
       plays: 480,
+      imageUrl: 'https://i.ytimg.com/vi/arhYgNf1pxo/maxresdefault.jpg',
     ),
     TrackModel(
       number: 10,
-      title: 'Karma',
-      artist: 'Taylor Swift',
-      duration: '3:29',
-      isExplicit: true,
+      title: 'Melody',
+      artist: 'aespa',
+      duration: '3:07',
       plays: 1100,
-    ),
-    TrackModel(
-      number: 11,
-      title: "Sweet Nothing",
-      artist: 'Taylor Swift',
-      duration: '3:09',
-      plays: 590,
-    ),
-    TrackModel(
-      number: 12,
-      title: 'Mastermind',
-      artist: 'Taylor Swift',
-      duration: '3:11',
-      plays: 670,
-    ),
-    TrackModel(
-      number: 13,
-      title: 'The Great War',
-      artist: 'Taylor Swift',
-      duration: '3:50',
-      plays: 430,
+      imageUrl: 'https://i.ytimg.com/vi/IdxYqQloU4w/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBE3LlOMHq6-ocLUKuY7fy_UypNww',
     ),
   ],
 );

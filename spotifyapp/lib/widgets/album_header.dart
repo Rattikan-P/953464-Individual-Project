@@ -2,7 +2,9 @@
 // P'tao Concept: LayoutBuilder, MediaQuery, SafeArea
 
 import 'package:flutter/material.dart';
+import '../models/album_model.dart' show AlbumModel;
 import '../utils/app_theme.dart';
+import 'network_image_widget.dart';
 
 class AlbumHeader extends StatelessWidget {
   final String title;
@@ -15,6 +17,8 @@ class AlbumHeader extends StatelessWidget {
   final VoidCallback onPlay;
   // showSearchBar: true = mobile/tablet, false = web
   final bool showSearchBar;
+  final List<Color> gradientColors;
+  final String coverUrl;
 
   const AlbumHeader({
     super.key,
@@ -27,6 +31,8 @@ class AlbumHeader extends StatelessWidget {
     required this.onShuffle,
     required this.onPlay,
     this.showSearchBar = true,
+    this.gradientColors = const [Color(0xFF4A7A5A), Color(0xFF1E3A2A), Color(0xFF121212)],
+    required this.coverUrl,
   });
 
   @override
@@ -40,15 +46,11 @@ class AlbumHeader extends StatelessWidget {
         final imageSize = isWide ? 200.0 : screenWidth * 0.72;
 
         return Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [
-                Color(0xFF4A7A5A),
-                Color(0xFF1E3A2A),
-                SpotifyColors.background,
-              ],
+              colors: gradientColors,
               stops: [0.0, 0.55, 1.0],
             ),
           ),
@@ -115,8 +117,10 @@ class AlbumHeader extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(type,
-                        style: SpotifyText.bodySmall
-                            .copyWith(fontWeight: FontWeight.w600)),
+                        style: SpotifyText.bodySmall.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                        )),
                     const SizedBox(height: 8),
                     _buildAlbumInfo(),
                     const SizedBox(height: 24),
@@ -198,38 +202,12 @@ class AlbumHeader extends StatelessWidget {
               blurRadius: 30,
               offset: const Offset(0, 12)),
         ],
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF9B59B6), Color(0xFF2C3E50), Color(0xFF1a1a2e)],
-        ),
       ),
-      child: Stack(
-        children: [
-          Positioned(
-              top: size * 0.1,
-              left: size * 0.1,
-              child: _circle(size * 0.28, const Color(0x33FFFFFF))),
-          Positioned(
-              bottom: size * 0.1,
-              right: size * 0.1,
-              child: _circle(size * 0.18, const Color(0x22FFFFFF))),
-          Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(Icons.music_note, color: Colors.white70, size: size * 0.22),
-                const SizedBox(height: 4),
-                Text('MIDNIGHT',
-                    style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: size * 0.07,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 3)),
-              ],
-            ),
-          ),
-        ],
+      child: NetImage(
+        url: coverUrl,
+        width: size,
+        height: size,
+        borderRadius: BorderRadius.circular(6),
       ),
     );
   }
@@ -244,11 +222,11 @@ class AlbumHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: SpotifyText.displayMedium),
+        Text(title, style: SpotifyText.displayMedium.copyWith(color: Colors.white)),
         const SizedBox(height: 8),
         Row(
           children: [
-            _circle(20, const Color(0xFF7C4DFF)),
+            _circle(20, const Color(0xFF1DB954)),
             const SizedBox(width: 8),
             // Flexible ป้องกัน right overflow ถ้าชื่อยาว
             Flexible(
@@ -265,7 +243,7 @@ class AlbumHeader extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           '🌐  $totalTracks songs  •  $totalDuration',
-          style: SpotifyText.bodySmall,
+          style: SpotifyText.bodySmall.copyWith(color: Colors.white),
         ),
       ],
     );

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../utils/app_theme.dart';
+import 'network_image_widget.dart';
 
 class MiniPlayer extends StatelessWidget {
   final String title;

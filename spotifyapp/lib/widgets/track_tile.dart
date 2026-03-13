@@ -3,6 +3,7 @@
 
 import 'package:flutter/material.dart';
 import '../models/album_model.dart';
+import 'network_image_widget.dart';
 import '../utils/app_theme.dart';
 
 class TrackTile extends StatelessWidget {
@@ -30,28 +31,13 @@ class TrackTile extends StatelessWidget {
             : Colors.transparent,
         child: Row(
           children: [
-            // ── Thumbnail image (แบบ Spotify จริง) ─────────────────────
-            Container(
+            // ── Thumbnail image (รูปจริง) ──────────────────────────────
+            NetImage(
+              url: track.imageUrl,
               width: 48,
               height: 48,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(4),
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: _gradientColors(track.number),
-                ),
-              ),
-              child: Center(
-                child: Text(
-                  '${track.number}',
-                  style: const TextStyle(
-                    color: Colors.white38,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
+              borderRadius: BorderRadius.circular(4),
+              fallbackColors: _gradientColors(track.number),
             ),
             const SizedBox(width: 12),
 

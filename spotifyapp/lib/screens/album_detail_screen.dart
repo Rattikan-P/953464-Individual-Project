@@ -15,6 +15,7 @@ import '../models/album_model.dart';
 import '../utils/app_theme.dart';
 import '../widgets/album_header.dart';
 import '../widgets/track_tile.dart';
+import '../widgets/network_image_widget.dart';
 
 class AlbumDetailScreen extends StatefulWidget {
   const AlbumDetailScreen({super.key});
@@ -78,6 +79,8 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
               totalDuration: _album.totalDuration,
               onShuffle: () {},
               onPlay: () => setState(() => _isPlaying = !_isPlaying),
+              gradientColors: _album.gradientColors,
+              coverUrl: _album.coverUrl,
             ),
           ),
           SliverPersistentHeader(
@@ -124,6 +127,8 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
               totalDuration: _album.totalDuration,
               onShuffle: () {},
               onPlay: () => setState(() => _isPlaying = !_isPlaying),
+              gradientColors: _album.gradientColors,
+              coverUrl: _album.coverUrl,
             ),
           ),
           SliverPersistentHeader(
@@ -274,24 +279,10 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
               padding: const EdgeInsets.all(16),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(6),
-                child: Container(
+                child: NetImage(
+                  url: _album.coverUrl,
                   width: double.infinity,
                   height: 248,
-                  decoration: const BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        Color(0xFF9B59B6),
-                        Color(0xFF2C3E50),
-                        Color(0xFF1a1a2e)
-                      ],
-                    ),
-                  ),
-                  child: const Center(
-                    child: Icon(Icons.music_note,
-                        color: Colors.white38, size: 60),
-                  ),
                 ),
               ),
             ),
@@ -327,16 +318,16 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
             // ── About the artist ────────────────────────────────────
             Stack(
               children: [
-                Container(
-                  width: double.infinity,
-                  height: 130,
-                  margin: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    gradient: const LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [Color(0xFF4A3060), Color(0xFF1a1a2e)],
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: NetImage(
+                      url: _album.artistUrl,
+                      width: double.infinity,
+                      height: 130,
+                      borderRadius: BorderRadius.circular(8),
+                      fallbackColors: const [Color(0xFF4A3060), Color(0xFF1a1a2e)],
                     ),
                   ),
                 ),
@@ -358,7 +349,7 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
                   Text(_album.artist,
                       style: SpotifyText.titleMedium),
                   const SizedBox(height: 4),
-                  const Text('82,459,231 monthly listeners',
+                  const Text('9,744,545 monthly listeners',
                       style: SpotifyText.bodySmall),
                   const SizedBox(height: 8),
                   // Follow / Unfollow button
@@ -400,9 +391,9 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
                 ],
               ),
             ),
-            _creditRow(_album.artist, 'Main Artist • Vocals', showFollow: true),
-            _creditRow('Taylor Swift', 'Composer'),
-            _creditRow('Jack Antonoff', 'Producer'),
+            _creditRow(_album.artist, 'Main Artist', showFollow: true),
+            _creditRow('PhD', 'Arranger • Producer'),
+            _creditRow('Daniel Davidsen', 'Composer'),
             const SizedBox(height: 8),
             const Divider(height: 1, color: SpotifyColors.divider),
 
@@ -511,12 +502,11 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
   // ── Web Banner: album art + info + controls (แบบ Spotify จริง) ───────────
   Widget _buildWebBanner(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF3B1F6E), Color(0xFF1A0F3A), Color(0xFF121212)],
-          stops: [0.0, 0.5, 1.0],
+          colors: _album.gradientColors,
         ),
       ),
       padding: const EdgeInsets.fromLTRB(24, 20, 24, 20),
@@ -526,16 +516,10 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
           // Album art thumbnail
           ClipRRect(
             borderRadius: BorderRadius.circular(4),
-            child: Container(
-              width: 120, height: 120,
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [Color(0xFF9B59B6), Color(0xFF2C3E50), Color(0xFF1a1a2e)],
-                ),
-              ),
-              child: const Icon(Icons.music_note, color: Colors.white38, size: 48),
+            child: NetImage(
+              url: _album.coverUrl,
+              width: 120,
+              height: 120,
             ),
           ),
           const SizedBox(width: 20),
@@ -547,7 +531,9 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
               children: [
                 Text(_album.type.toUpperCase(),
                     style: SpotifyText.bodySmall.copyWith(
-                        fontWeight: FontWeight.w600, letterSpacing: 0.5)),
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 0.5,
+                        color: Colors.white)),
                 const SizedBox(height: 4),
                 Text(_album.title,
                     style: const TextStyle(
@@ -561,7 +547,7 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
                     Container(
                       width: 20, height: 20,
                       decoration: const BoxDecoration(
-                        color: Color(0xFF7C4DFF),
+                        color: Color(0xFF1DB954),
                         shape: BoxShape.circle,
                       ),
                     ),
@@ -572,7 +558,7 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
                     const SizedBox(width: 6),
                     Text(
                       '• ${_album.year} • ${_album.totalTracks} songs, ${_album.totalDuration}',
-                      style: SpotifyText.bodySmall,
+                      style: SpotifyText.bodySmall.copyWith(color: Colors.white),
                     ),
                   ],
                 ),
@@ -772,7 +758,7 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
                 Text('${_album.artist}',
                     style: SpotifyText.titleLarge.copyWith(fontSize: 22)),
                 const SizedBox(height: 4),
-                const Text('82,459,231 monthly listeners',
+                const Text('9,744,545 monthly listeners',
                     style: SpotifyText.bodyMedium),
                 const SizedBox(height: 16),
                 Text(
@@ -787,7 +773,7 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
           const SizedBox(height: 12),
           _infoRow('Released', '${_album.year}'),
           _infoRow('Label', 'Republic Records'),
-          _infoRow('Copyright', '℗ 2022 Taylor Swift'),
+          _infoRow('Copyright', '℗ 2024 SM Entertainment'),
           _infoRow('Tracks', '${_album.totalTracks}'),
           _infoRow('Total duration', _album.totalDuration),
         ],
