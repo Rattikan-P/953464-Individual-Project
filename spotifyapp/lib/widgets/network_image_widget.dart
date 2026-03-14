@@ -50,17 +50,17 @@ class NetImage extends StatelessWidget {
   }
 
   Widget _fallback() => Container(
-        width: width,
-        height: height,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: fallbackColors,
-          ),
-        ),
-        child: const Center(
-          child: Icon(Icons.music_note, color: Colors.white30, size: 24),
-        ),
-      );
+    width: width,
+    height: height,
+    decoration: BoxDecoration(
+      gradient: LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: fallbackColors,
+      ),
+    ),
+    child: const Center(
+      child: Icon(Icons.music_note, color: Colors.white30, size: 24),
+    ),
+  );
 }

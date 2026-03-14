@@ -12,10 +12,12 @@ void main() {
     DeviceOrientation.landscapeLeft,
     DeviceOrientation.landscapeRight,
   ]);
-  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    statusBarColor: Colors.transparent,
-    statusBarIconBrightness: Brightness.light,
-  ));
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: Brightness.light,
+    ),
+  );
   runApp(const SpotifyApp());
 }
 
@@ -86,12 +88,12 @@ class _AppShellState extends State<AppShell> {
                 artist: 'aespa',
                 isPlaying: _isPlaying,
                 isMuted: _isMuted,
-                onPlayPause: () =>
-                    setState(() => _isPlaying = !_isPlaying),
+                onPlayPause: () => setState(() => _isPlaying = !_isPlaying),
                 onNext: _nextTrack,
                 onPrevious: _previousTrack,
                 onMute: _toggleMute,
-                imageUrl: 'https://i.scdn.co/image/ab67616d0000b273b00c1ee2a5fc8dacebc4b446',
+                imageUrl:
+                    'https://i.scdn.co/image/ab67616d0000b273b00c1ee2a5fc8dacebc4b446',
               ),
             ),
           );
@@ -116,12 +118,12 @@ class _AppShellState extends State<AppShell> {
                   artist: 'aespa',
                   isPlaying: _isPlaying,
                   isMuted: _isMuted,
-                  onPlayPause: () =>
-                      setState(() => _isPlaying = !_isPlaying),
+                  onPlayPause: () => setState(() => _isPlaying = !_isPlaying),
                   onNext: _nextTrack,
                   onPrevious: _previousTrack,
                   onMute: _toggleMute,
-                  imageUrl: 'https://i.scdn.co/image/ab67616d0000b273b00c1ee2a5fc8dacebc4b446',
+                  imageUrl:
+                      'https://i.scdn.co/image/ab67616d0000b273b00c1ee2a5fc8dacebc4b446',
                 ),
                 SpotifyBottomNav(
                   currentIndex: _navIndex,

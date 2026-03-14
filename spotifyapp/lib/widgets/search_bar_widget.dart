@@ -57,7 +57,7 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(
                   color: _isFocused
-                      ? SpotifyColors.primary.withOpacity(0.6)
+                      ? SpotifyColors.primary.withValues(alpha: 0.6)
                       : Colors.transparent,
                   width: 1.5,
                 ),
@@ -66,8 +66,11 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
                 children: [
                   const Padding(
                     padding: EdgeInsets.only(left: 12),
-                    child: Icon(Icons.search,
-                        color: SpotifyColors.textSecondary, size: 20),
+                    child: Icon(
+                      Icons.search,
+                      color: SpotifyColors.textSecondary,
+                      size: 20,
+                    ),
                   ),
                   Expanded(
                     child: TextField(
@@ -90,7 +93,9 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
                         ),
                         border: InputBorder.none,
                         contentPadding: EdgeInsets.symmetric(
-                            horizontal: 12, vertical: 13),
+                          horizontal: 12,
+                          vertical: 13,
+                        ),
                       ),
                     ),
                   ),
@@ -102,8 +107,11 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
                       },
                       child: const Padding(
                         padding: EdgeInsets.only(right: 12),
-                        child: Icon(Icons.close,
-                            color: SpotifyColors.textSecondary, size: 18),
+                        child: Icon(
+                          Icons.close,
+                          color: SpotifyColors.textSecondary,
+                          size: 18,
+                        ),
                       ),
                     ),
                 ],
@@ -119,11 +127,14 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
                 widget.onSearch('');
                 _focusNode.unfocus();
               },
-              child: const Text('Cancel',
-                  style: TextStyle(
-                      color: SpotifyColors.primary,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600)),
+              child: const Text(
+                'Cancel',
+                style: TextStyle(
+                  color: SpotifyColors.primary,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ),
           ],
         ],

@@ -2,7 +2,6 @@
 // P'tao Concept: LayoutBuilder, MediaQuery, SafeArea
 
 import 'package:flutter/material.dart';
-import '../models/album_model.dart' show AlbumModel;
 import '../utils/app_theme.dart';
 import 'network_image_widget.dart';
 
@@ -33,7 +32,11 @@ class AlbumHeader extends StatelessWidget {
     required this.onPlay,
     required this.onArtistTap,
     this.showSearchBar = true,
-    this.gradientColors = const [Color(0xFF4A7A5A), Color(0xFF1E3A2A), Color(0xFF121212)],
+    this.gradientColors = const [
+      Color(0xFF4A7A5A),
+      Color(0xFF1E3A2A),
+      Color(0xFF121212),
+    ],
     required this.coverUrl,
   });
 
@@ -124,11 +127,13 @@ class AlbumHeader extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(type,
-                        style: SpotifyText.bodySmall.copyWith(
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white,
-                        )),
+                    Text(
+                      type,
+                      style: SpotifyText.bodySmall.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white,
+                      ),
+                    ),
                     const SizedBox(height: 8),
                     _buildAlbumInfo(),
                     const SizedBox(height: 24),
@@ -142,8 +147,6 @@ class AlbumHeader extends StatelessWidget {
       ),
     );
   }
-
-
 
   // ── Search + Sort row (mobile/tablet only) ────────────────────────────────
   Widget _buildSearchSortRow() {
@@ -162,8 +165,10 @@ class AlbumHeader extends StatelessWidget {
                 SizedBox(width: 10),
                 Icon(Icons.search, color: Colors.white60, size: 18),
                 SizedBox(width: 8),
-                Text('Find on this page',
-                    style: TextStyle(color: Colors.white60, fontSize: 13)),
+                Text(
+                  'Find on this page',
+                  style: TextStyle(color: Colors.white60, fontSize: 13),
+                ),
               ],
             ),
           ),
@@ -178,11 +183,14 @@ class AlbumHeader extends StatelessWidget {
             border: Border.all(color: Colors.white30),
           ),
           child: const Center(
-            child: Text('Sort',
-                style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600)),
+            child: Text(
+              'Sort',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
         ),
       ],
@@ -206,9 +214,10 @@ class AlbumHeader extends StatelessWidget {
         borderRadius: BorderRadius.circular(6),
         boxShadow: [
           BoxShadow(
-              color: Colors.black.withOpacity(0.5),
-              blurRadius: 30,
-              offset: const Offset(0, 12)),
+            color: Colors.black.withValues(alpha: 0.5),
+            blurRadius: 30,
+            offset: const Offset(0, 12),
+          ),
         ],
       ),
       child: NetImage(
@@ -221,16 +230,20 @@ class AlbumHeader extends StatelessWidget {
   }
 
   Widget _circle(double size, Color color) => Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(color: color, shape: BoxShape.circle));
+    width: size,
+    height: size,
+    decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+  );
 
   // ── Album info ─────────────────────────────────────────────────────────────
   Widget _buildAlbumInfo() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: SpotifyText.displayMedium.copyWith(color: Colors.white)),
+        Text(
+          title,
+          style: SpotifyText.displayMedium.copyWith(color: Colors.white),
+        ),
         const SizedBox(height: 8),
         Row(
           children: [
@@ -238,13 +251,16 @@ class AlbumHeader extends StatelessWidget {
             const SizedBox(width: 8),
             // Flexible ป้องกัน right overflow ถ้าชื่อยาว
             Flexible(
-              child: Text(artist,
-                  style: SpotifyText.bodyMedium.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 14),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis),
+              child: Text(
+                artist,
+                style: SpotifyText.bodyMedium.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 14,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ],
         ),
@@ -265,30 +281,39 @@ class AlbumHeader extends StatelessWidget {
       children: [
         // Mini album thumbnail
         Container(
-          width: 32, height: 32,
+          width: 32,
+          height: 32,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(3),
             gradient: const LinearGradient(
-                colors: [Color(0xFF9B59B6), Color(0xFF1a1a2e)]),
+              colors: [Color(0xFF9B59B6), Color(0xFF1a1a2e)],
+            ),
           ),
-          child:
-              const Icon(Icons.music_note, color: Colors.white54, size: 16),
+          child: const Icon(Icons.music_note, color: Colors.white54, size: 16),
         ),
         const SizedBox(width: 12),
-        const Icon(Icons.check_circle,
-            color: SpotifyColors.primary, size: 26),
+        const Icon(Icons.check_circle, color: SpotifyColors.primary, size: 26),
         const SizedBox(width: 12),
-        const Icon(Icons.arrow_circle_down_outlined,
-            color: SpotifyColors.textSecondary, size: 24),
+        const Icon(
+          Icons.arrow_circle_down_outlined,
+          color: SpotifyColors.textSecondary,
+          size: 24,
+        ),
         const SizedBox(width: 12),
-        const Icon(Icons.more_horiz,
-            color: SpotifyColors.textSecondary, size: 24),
+        const Icon(
+          Icons.more_horiz,
+          color: SpotifyColors.textSecondary,
+          size: 24,
+        ),
         // Spacer ดัน shuffle+play ไปขวา
         const Spacer(),
         GestureDetector(
           onTap: onShuffle,
-          child: const Icon(Icons.shuffle,
-              color: SpotifyColors.primary, size: 24),
+          child: const Icon(
+            Icons.shuffle,
+            color: SpotifyColors.primary,
+            size: 24,
+          ),
         ),
         const SizedBox(width: 16),
         GestureDetector(

@@ -31,10 +31,34 @@ class SpotifyBottomNav extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 6),
           child: Row(
             children: [
-              _navItem(context, 0, Icons.home_filled, Icons.home_outlined, 'Home'),
-              _navItem(context, 1, Icons.search, Icons.search_outlined, 'Search'),
-              _navItem(context, 2, Icons.library_music, Icons.library_music_outlined, 'Your Library'),
-              _navItem(context, 3, Icons.people, Icons.people_outline, 'Premium'),
+              _navItem(
+                context,
+                0,
+                Icons.home_filled,
+                Icons.home_outlined,
+                'Home',
+              ),
+              _navItem(
+                context,
+                1,
+                Icons.search,
+                Icons.search_outlined,
+                'Search',
+              ),
+              _navItem(
+                context,
+                2,
+                Icons.library_music,
+                Icons.library_music_outlined,
+                'Your Library',
+              ),
+              _navItem(
+                context,
+                3,
+                Icons.people,
+                Icons.people_outline,
+                'Premium',
+              ),
               _navItem(context, 4, Icons.add_box, Icons.add, 'Create'),
             ],
           ),
@@ -61,7 +85,9 @@ class SpotifyBottomNav extends StatelessWidget {
           children: [
             Icon(
               isActive ? activeIcon : inactiveIcon,
-              color: isActive ? SpotifyColors.textPrimary : SpotifyColors.textMuted,
+              color: isActive
+                  ? SpotifyColors.textPrimary
+                  : SpotifyColors.textMuted,
               size: 24,
             ),
             const SizedBox(height: 3),
@@ -70,7 +96,9 @@ class SpotifyBottomNav extends StatelessWidget {
               style: TextStyle(
                 fontSize: 10,
                 fontWeight: isActive ? FontWeight.w700 : FontWeight.w400,
-                color: isActive ? SpotifyColors.textPrimary : SpotifyColors.textMuted,
+                color: isActive
+                    ? SpotifyColors.textPrimary
+                    : SpotifyColors.textMuted,
               ),
             ),
           ],

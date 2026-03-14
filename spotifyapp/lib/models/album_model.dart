@@ -77,7 +77,11 @@ const mockAlbum = AlbumModel(
   totalDuration: '30 min 57 sec',
   coverUrl: 'https://i.scdn.co/image/ab67616d0000b273c60843bafc67821cff6df260',
   artistUrl: 'https://pbs.twimg.com/media/GzkPaKDbkAMwARu.jpg',
-  gradientColors: [Color.fromARGB(102, 17, 114, 51), Color(0x99169C46), Color(0xDD121212)],
+  gradientColors: [
+    Color.fromARGB(102, 17, 114, 51),
+    Color(0x99169C46),
+    Color(0xDD121212),
+  ],
   description:
       'aespa, a combination of "ae", which stands for "Avatar and Experience" and "aspect" '
       'meaning "two-sidedness", symbolizes "meeting of another self and experiencing a new world" and consists '
@@ -89,39 +93,46 @@ const mockAlbum = AlbumModel(
     RelatedAlbumModel(
       title: 'Rich Man - The 6th Mini Album',
       year: '2025',
-      imageUrl: 'https://i.scdn.co/image/ab67616d0000b273f26e3693011a75c41a1d9697',
+      imageUrl:
+          'https://i.scdn.co/image/ab67616d0000b273f26e3693011a75c41a1d9697',
     ),
     RelatedAlbumModel(
       title: 'Whiplash - The 5th Mini Album',
       year: '2024',
-      imageUrl: 'https://i.scdn.co/image/ab67616d0000b2736eb604294f8f58c9078f58b1',
+      imageUrl:
+          'https://i.scdn.co/image/ab67616d0000b2736eb604294f8f58c9078f58b1',
     ),
     RelatedAlbumModel(
       title: 'Drama - The 4th Mini Album',
       year: '2023',
-      imageUrl: 'https://i.scdn.co/image/ab67616d0000b273593abd65e61c72196b887d71',
+      imageUrl:
+          'https://i.scdn.co/image/ab67616d0000b273593abd65e61c72196b887d71',
     ),
     RelatedAlbumModel(
       title: 'MY WORLD - The 3rd Mini Album',
       year: '2023',
-      imageUrl: 'https://i.scdn.co/image/ab67616d0000b273cbc3556fdf9cf0203d86657a',
+      imageUrl:
+          'https://i.scdn.co/image/ab67616d0000b273cbc3556fdf9cf0203d86657a',
     ),
     RelatedAlbumModel(
       title: 'SYNK : aeXIS LINE - 2025 Special Digital Single',
       year: '2025',
-      imageUrl: 'https://i.scdn.co/image/ab67616d0000b273d31600d1d87b8c8e72f10226',
+      imageUrl:
+          'https://i.scdn.co/image/ab67616d0000b273d31600d1d87b8c8e72f10226',
     ),
     RelatedAlbumModel(
       title: 'Savage - The 1st Mini Album',
       year: '2021',
-      imageUrl: 'https://i.scdn.co/image/ab67616d0000b273d8cc2281fcd4519ca020926b',
+      imageUrl:
+          'https://i.scdn.co/image/ab67616d0000b273d8cc2281fcd4519ca020926b',
     ),
   ],
   tracks: [
     TrackModel(
       number: 1,
       title: 'Supernova',
-      imageUrl: 'https://i.scdn.co/image/ab67616d0000b273b00c1ee2a5fc8dacebc4b446',
+      imageUrl:
+          'https://i.scdn.co/image/ab67616d0000b273b00c1ee2a5fc8dacebc4b446',
       artist: 'aespa',
       duration: '2:58',
       isPlaying: true,
@@ -133,7 +144,8 @@ const mockAlbum = AlbumModel(
       artist: 'aespa',
       duration: '3:16',
       plays: 850,
-      imageUrl: 'https://i.scdn.co/image/ab67616d0000b273c60843bafc67821cff6df260',
+      imageUrl:
+          'https://i.scdn.co/image/ab67616d0000b273c60843bafc67821cff6df260',
     ),
     TrackModel(
       number: 3,
@@ -157,7 +169,8 @@ const mockAlbum = AlbumModel(
       artist: 'aespa',
       duration: '2:38',
       plays: 630,
-      imageUrl: 'https://i.ytimg.com/vi/Xf4RqFYUpAU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBbiGum5FRE5aQceId0LYjJsyu7tg',
+      imageUrl:
+          'https://i.ytimg.com/vi/Xf4RqFYUpAU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBbiGum5FRE5aQceId0LYjJsyu7tg',
     ),
     TrackModel(
       number: 6,
@@ -173,7 +186,8 @@ const mockAlbum = AlbumModel(
       artist: 'aespa',
       duration: '3:15',
       plays: 720,
-      imageUrl: 'https://i.ytimg.com/vi/YX8lbHrDll0/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBHY3HhyjIgLyu4Hx39dorNOko5TQ',
+      imageUrl:
+          'https://i.ytimg.com/vi/YX8lbHrDll0/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBHY3HhyjIgLyu4Hx39dorNOko5TQ',
     ),
     TrackModel(
       number: 8,
@@ -197,7 +211,8 @@ const mockAlbum = AlbumModel(
       artist: 'aespa',
       duration: '3:07',
       plays: 1100,
-      imageUrl: 'https://i.ytimg.com/vi/IdxYqQloU4w/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBE3LlOMHq6-ocLUKuY7fy_UypNww',
+      imageUrl:
+          'https://i.ytimg.com/vi/IdxYqQloU4w/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBE3LlOMHq6-ocLUKuY7fy_UypNww',
     ),
   ],
 );

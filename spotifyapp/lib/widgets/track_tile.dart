@@ -39,80 +39,80 @@ class _TrackTileState extends State<TrackTile> {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           // P'tao Concept: Hover - change background color on hover
           color: isPlaying
-              ? SpotifyColors.primary.withOpacity(0.07)
+              ? SpotifyColors.primary.withValues(alpha: 0.07)
               : _isHovering
-                  ? Colors.white.withOpacity(0.08)
-                  : Colors.transparent,
+              ? Colors.white.withValues(alpha: 0.08)
+              : Colors.transparent,
           child: Row(
-          children: [
-            // ── Thumbnail image (รูปจริง) ──────────────────────────────
-            NetImage(
-              url: widget.track.imageUrl,
-              width: 48,
-              height: 48,
-              borderRadius: BorderRadius.circular(4),
-              fallbackColors: _gradientColors(widget.track.number),
-            ),
-            const SizedBox(width: 12),
+            children: [
+              // ── Thumbnail image (รูปจริง) ──────────────────────────────
+              NetImage(
+                url: widget.track.imageUrl,
+                width: 48,
+                height: 48,
+                borderRadius: BorderRadius.circular(4),
+                fallbackColors: _gradientColors(widget.track.number),
+              ),
+              const SizedBox(width: 12),
 
-            // ── Song info ────────────────────────────────────────────────
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      // Equalizer icon for playing
-                      if (isPlaying) ...[
-                        _buildEqualizer(),
-                        const SizedBox(width: 6),
-                      ],
-                      Flexible(
-                        child: Text(
-                          widget.track.title,
-                          style: TextStyle(
-                            color: isPlaying
-                                ? SpotifyColors.primary
-                                : SpotifyColors.textPrimary,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 15,
+              // ── Song info ────────────────────────────────────────────────
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        // Equalizer icon for playing
+                        if (isPlaying) ...[
+                          _buildEqualizer(),
+                          const SizedBox(width: 6),
+                        ],
+                        Flexible(
+                          child: Text(
+                            widget.track.title,
+                            style: TextStyle(
+                              color: isPlaying
+                                  ? SpotifyColors.primary
+                                  : SpotifyColors.textPrimary,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 15,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
                         ),
-                      ),
-                      if (widget.track.isExplicit) ...[
-                        const SizedBox(width: 6),
-                        _buildExplicitBadge(),
+                        if (widget.track.isExplicit) ...[
+                          const SizedBox(width: 6),
+                          _buildExplicitBadge(),
+                        ],
                       ],
-                    ],
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    widget.track.artist,
-                    style: SpotifyText.bodySmall,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      widget.track.artist,
+                      style: SpotifyText.bodySmall,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
               ),
-            ),
 
-            // ── Duration + more ─────────────────────────────────────────
-            Text(widget.track.duration, style: SpotifyText.bodySmall),
-            const SizedBox(width: 8),
-            GestureDetector(
-              onTap: widget.onMore,
-              child: const Icon(
-                Icons.more_vert,
-                color: SpotifyColors.textMuted,
-                size: 20,
+              // ── Duration + more ─────────────────────────────────────────
+              Text(widget.track.duration, style: SpotifyText.bodySmall),
+              const SizedBox(width: 8),
+              GestureDetector(
+                onTap: widget.onMore,
+                child: const Icon(
+                  Icons.more_vert,
+                  color: SpotifyColors.textMuted,
+                  size: 20,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
-    ),
     );
   }
 
@@ -128,9 +128,7 @@ class _TrackTileState extends State<TrackTile> {
       [const Color(0xFF9C27B0), const Color(0xFF4A148C)],
       [const Color(0xFF4CAF50), const Color(0xFF1B5E20)],
     ];
-    return palettes[(number - 1) % palettes.length]
-        .map((c) => c)
-        .toList();
+    return palettes[(number - 1) % palettes.length].map((c) => c).toList();
   }
 
   Widget _buildEqualizer() {
@@ -138,30 +136,37 @@ class _TrackTileState extends State<TrackTile> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        _bar(8), const SizedBox(width: 2),
-        _bar(14), const SizedBox(width: 2),
+        _bar(8),
+        const SizedBox(width: 2),
+        _bar(14),
+        const SizedBox(width: 2),
         _bar(6),
       ],
     );
   }
 
   Widget _bar(double height) => Container(
-      width: 3,
-      height: height,
-      decoration: BoxDecoration(
-        color: SpotifyColors.primary,
-        borderRadius: BorderRadius.circular(2),
-      ));
+    width: 3,
+    height: height,
+    decoration: BoxDecoration(
+      color: SpotifyColors.primary,
+      borderRadius: BorderRadius.circular(2),
+    ),
+  );
 
   Widget _buildExplicitBadge() => Container(
-      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-      decoration: BoxDecoration(
-        color: SpotifyColors.textMuted.withOpacity(0.35),
-        borderRadius: BorderRadius.circular(3),
+    padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+    decoration: BoxDecoration(
+      color: SpotifyColors.textMuted.withValues(alpha: 0.35),
+      borderRadius: BorderRadius.circular(3),
+    ),
+    child: const Text(
+      'E',
+      style: TextStyle(
+        color: SpotifyColors.textMuted,
+        fontSize: 10,
+        fontWeight: FontWeight.w800,
       ),
-      child: const Text('E',
-          style: TextStyle(
-              color: SpotifyColors.textMuted,
-              fontSize: 10,
-              fontWeight: FontWeight.w800)));
+    ),
+  );
 }
