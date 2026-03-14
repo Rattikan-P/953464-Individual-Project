@@ -81,18 +81,6 @@ ThemeData buildSpotifyTheme() {
       surface: SpotifyColors.surface,
     ),
     fontFamily: 'sans-serif',
-    tabBarTheme: const TabBarThemeData(
-      labelColor: SpotifyColors.textPrimary,
-      unselectedLabelColor: SpotifyColors.textSecondary,
-      indicator: UnderlineTabIndicator(
-        borderSide: BorderSide(
-          color: SpotifyColors.primary,
-          width: 2.5,
-        ),
-      ),
-      labelStyle: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
-      unselectedLabelStyle: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
-    ),
     appBarTheme: const AppBarTheme(
       backgroundColor: Colors.transparent,
       elevation: 0,

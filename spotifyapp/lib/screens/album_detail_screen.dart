@@ -4,10 +4,8 @@
 //   ✅ LayoutBuilder    → เปลี่ยน layout ตาม parent constraints
 //   ✅ MediaQuery       → ดึง screen size / orientation / padding
 //   ✅ SafeArea         → ป้องกัน notch / system bars
-//   ✅ TabBar + TabBarView → แบ่ง content เป็น tab
 //   ✅ TextField        → search input พร้อม controller
 //   ✅ ListView.builder → render list อย่าง efficient
-//   ✅ GridView.builder → related artists grid
 //   ✅ Responsive       → Mobile / Tablet / Web layout
 
 import 'package:flutter/material.dart';
@@ -1096,84 +1094,6 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
     ),
   );
 
-  // ── Tab 3: More by aespa ────────────────────────────────────────────────────
-  Widget _buildMoreByArtistTab({required int crossAxisCount}) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('More by aespa', style: SpotifyText.titleMedium),
-          const SizedBox(height: 16),
-          // P'tao Concept: GridView.builder → flexible grid layout
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: crossAxisCount,
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
-              childAspectRatio: 0.8,
-            ),
-            itemCount: _album.relatedAlbums.length,
-            itemBuilder: (context, index) {
-              return _buildAlbumCard(_album.relatedAlbums[index], index);
-            },
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildAlbumCard(RelatedAlbumModel album, int index) {
-    return GestureDetector(
-      onTap: () {},
-      child: Container(
-        decoration: BoxDecoration(
-          color: SpotifyColors.surfaceCard,
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Column(
-          children: [
-            Expanded(
-              child: ClipRRect(
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
-                child: NetImage(
-                  url: album.imageUrl,
-                  width: double.infinity,
-                  height: double.infinity,
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    album.title,
-                    style: SpotifyText.bodyMedium.copyWith(
-                      color: SpotifyColors.textPrimary,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 13,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    album.year,
-                    style: SpotifyText.bodySmall,
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 
   // ── Bottom sheet: track options ───────────────────────────────────────────
   void _showTrackOptions(BuildContext context, TrackModel track) {
@@ -1218,27 +1138,4 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen>
       ),
     );
   }
-}
-
-// ── Sticky Tab Bar Delegate ────────────────────────────────────────────────
-// P'tao Concept: SliverPersistentHeaderDelegate → ทำให้ TabBar ติดบน scroll
-class _StickyTabBarDelegate extends SliverPersistentHeaderDelegate {
-  final TabBar tabBar;
-  const _StickyTabBarDelegate(this.tabBar);
-
-  @override
-  double get minExtent => tabBar.preferredSize.height;
-  @override
-  double get maxExtent => tabBar.preferredSize.height;
-
-  @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return Container(
-      color: SpotifyColors.background,
-      child: tabBar,
-    );
-  }
-
-  @override
-  bool shouldRebuild(covariant _StickyTabBarDelegate oldDelegate) => false;
 }
